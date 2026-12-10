@@ -104,11 +104,34 @@ gap closes slowly as W·dx → 0. The result does not depend on dt (u_lat
 0.01–0.04) or on float32 vs float64, and it holds over a 100× range of ν.
 
 ### 2. Dalziel multimode, cross-code (2D, M = 0.002)
-Late-time fractal dimension D (mean over τ > 2) and h₁₀ at τ = 3, from
-`analyze_rt.py` phase 1. Columns are D / h₁₀. These D use the legacy box
-counting, which is biased high by about 0.05–0.13 (see rtfractal's "Known
-issues"); they compare codes on an equal footing, but they aren't absolute
-values. With rtfractal's defaults, LBM 160×200 gives 1.475, not 1.648.
+Late-time fractal dimension D, the mean over τ > 2.
+
+**rtfractal defaults** (covering offsets, L/8 ladder, R² trim):
+- The LBM values are rtfractal phase 1, in `CASE/analysis-rtfractal`.
+- SVOF, MULES and MPLIC come from the per-time D in the Dalziel offset
+  study (`D_covering_L8_r2`), computed with the same rtfractal counter.
+
+| grid | LBM | SVOF | MULES | MPLIC |
+|---|---|---|---|---|
+| 160×200 | 1.475 | 1.600 | 1.580 | 1.642 |
+| 320×400 | 1.584 | 1.632 | 1.593 | 1.662 |
+| 640×800 | 1.662 | 1.700 | 1.652 | 1.700 |
+| 960×1200 | — | 1.708 | 1.668 | 1.721 |
+| 1280×1600 | 1.713 | 1.727 | 1.691 | 1.735 |
+| 1920×2400 | — | 1.728 | 1.680 | 1.706 |
+
+- **The LBM converges from below,** by 0.24 from 160×200 to 1280×1600.
+- **At 320×400 it sits just below the range,** 0.009 below MULES.
+- **From 640×800 on it is inside the cross-code range.** At 1280×1600 its D
+  (1.713) lies between MULES (1.691) and MPLIC (1.735).
+- **The legacy counting's bias shrinks with grid,** to about 0.05 at
+  1280×1600, and it is about the same in every code. So the legacy table
+  below gives the same comparison; only its absolute values are too high.
+
+**Legacy box counting,** from `analyze_rt.py` phase 1. Columns are D / h₁₀,
+with h₁₀ taken at τ = 3. These D are biased high by about 0.05–0.13 (see
+rtfractal's "Known issues"). They compare codes on an equal footing but
+aren't absolute values.
 
 | grid | LBM | SVOF | MULES | MPLIC |
 |---|---|---|---|---|
@@ -117,10 +140,10 @@ values. With rtfractal's defaults, LBM 160×200 gives 1.475, not 1.648.
 | 640×800 | 1.751 / 0.032 | 1.784 / 0.036 | 1.729 / 0.033 | 1.781 / 0.032 |
 | 1280×1600 | 1.767 / 0.045 | 1.776 / 0.038 | 1.760 / 0.022 | 1.778 / 0.023 |
 
-LBM converges from below, as SVOF and MULES do, and is inside the cross-code
-range from 320×400 upward. At 1280×1600 its D (1.767) sits between MULES and
-MPLIC. h₁₀ at a single instant scatters between codes at the finest grids
-(0.022–0.045). Compare whole h₁₀(τ) curves, not single points.
+With legacy counting the LBM is inside the cross-code range from 320×400
+upward. At 1280×1600 its D (1.767) sits between MULES and MPLIC. h₁₀ at a
+single instant scatters between codes at the finest grids (0.022–0.045).
+Compare whole h₁₀(τ) curves, not single points.
 
 ### 3. Dalziel multimode, 3D (160×200×80 and 320×400×160, M = 0.002)
 **Seed history:**
