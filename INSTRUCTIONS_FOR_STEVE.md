@@ -128,8 +128,10 @@ Useful options (`python run_rt.py -h` lists them all):
 
 **Disk.** Output is ASCII, as in OpenFOAM. A 2D 1280×1600 run takes about
 7 GB. A 3D run to t = 30 without velocity output (`--no-velocity`) takes
-about 7 GB at 160×200×80 and about 54 GB at 320×400×160. The 320 run takes
-about 35 minutes on an RTX 3060 and needs about 5 GB of GPU memory.
+about 7 GB at 160×200×80, about 54 GB at 320×400×160 and about 121 GB at
+400×500×200. On an RTX 3060 the 320 run takes about 35 minutes and needs
+about 5 GB of GPU memory; the 400 run takes about 2 h 20 min and needs
+about 9 GB.
 
 **A known LBM limitation in 3D** (README, "Validation" §3). The phase field
 damps the shortest 3D seed modes, at about 2.8 dx. 3D LBM growth therefore
@@ -138,8 +140,11 @@ throughout. Compare 3D LBM with other codes at matched mixing width (for
 example h_total_int), not matched time. At 320×400×160 the LBM's D
 tracks MPLIC within about 0.01–0.03 at every matched width. Over
 h_total_int = 0.045–0.075 m the means are LBM 2.629, MPLIC 2.624 and MULES
-2.576. At 160×200×80, D overshoots below h_total_int ≈ 0.045 m; that is a
-coarse-grid effect. README §3 has the tables. 2D is much less affected.
+2.576. At 400×500×200 all three rise again and the LBM sits slightly
+above MPLIC: over h_total_int = 0.045–0.060 m, LBM 2.680, MPLIC 2.663,
+MULES 2.596. At 160×200×80, D overshoots below h_total_int ≈ 0.045 m; that
+is a coarse-grid effect. README §3 has the tables. 2D is much less
+affected.
 
 ## 5. Analyse
 

@@ -145,7 +145,7 @@ upward. At 1280×1600 its D (1.767) sits between MULES and MPLIC. h₁₀ at a
 single instant scatters between codes at the finest grids (0.022–0.045).
 Compare whole h₁₀(τ) curves, not single points.
 
-### 3. Dalziel multimode, 3D (160×200×80 and 320×400×160, M = 0.002)
+### 3. Dalziel multimode, 3D (160×200×80, 320×400×160 and 400×500×200, M = 0.002)
 **Seed history:**
 - **Before 2026-11-02:** η(x) copied through z (`dalziel-x`). The flow stayed
   nearly 2D until t ≈ 10, so those results are void (D₃D = 2.688 legacy,
@@ -236,6 +236,44 @@ The OpenFOAM runs at this grid are shorter: MULES ends at t = 20
 - The run took about 35 min on an RTX 3060 (680 MLUPS) and about 54 GB of
   disk.
 
+**400×500×200, wall-compatible seed, t = 0–30.** The OpenFOAM runs are
+MULES to t = 20 (h_total_int 0.099 m) and the MPLIC rerun with its seed
+applied to t = 12 (0.060 m). The earlier MPLIC 400 run had no seed and is
+not used. Both OpenFOAM cases went through the same rtfractal phase 1.
+
+| h_total_int [m] | LBM | MULES | MPLIC |
+|---|---|---|---|
+| 0.005–0.01 | 2.56 (t 7.2–7.8) | 2.53 | 2.54 |
+| 0.01–0.02 | 2.63 | 2.52 | 2.54 |
+| 0.02–0.03 | 2.66 | 2.54 | 2.59 |
+| 0.03–0.045 | 2.67 | 2.58 | 2.64 |
+| 0.045–0.06 | 2.68 | 2.60 | 2.66 |
+| 0.06–0.08 | 2.69 | 2.61 | — |
+| 0.08–0.10 | 2.70 | 2.62 | — |
+| 0.10–0.13 | 2.75 (t 22.2–25.2) | — | — |
+| **mean, 0.045–0.060** | **2.680** | **2.596** | **2.663** |
+| mean, 0.020–0.060 | 2.673 | 2.577 | 2.628 |
+
+- **All three codes rise again from 320 to 400 and keep their order:** the
+  LBM by about 0.05, MPLIC by about 0.04 and MULES by about 0.02.
+- **The LBM now sits slightly above MPLIC rather than on it.** It is
+  0.02–0.04 higher at every width they share, and about 0.08 above MULES
+  out to h = 0.10 m. The shared range with MPLIC is short (up to 0.060 m),
+  because the MPLIC rerun ends at t = 12.
+- **The late start is unchanged.** D passes 2.05 at t = 5.8, against
+  2.0–2.2 in OpenFOAM.
+- **Beyond OpenFOAM's range** the LBM reaches 2.82 at h = 0.13–0.16 m and
+  2.92 at t = 30 (h = 0.195 m), with the layer nearly overturned. By then
+  the mean α profile is about 0.5 at both end walls.
+- **The widths of the t = 30 row were corrected** by rtfractal `12c7559`.
+  Before it, the heavy/light orientation was read from the profile's end
+  values, which cross at that point, so the row had h_total_int = 0.303 m.
+  The fix uses half-domain means. Every other row, and every earlier
+  result, is bit-identical.
+- The run took 2 h 20 min on an RTX 3060 (about 665 MLUPS, 9 GB of GPU
+  memory), rtfractal phase 1 took 5 h, and the case uses about 121 GB of
+  disk.
+
 **Wall plumes with the exact OpenFOAM seed.** The OpenFOAM seed meets the slip
 side walls at an angle. Under the mirror boundary the interface has a crease
 along each wall, sharper at the vertical corners. The Allen–Cahn curvature
@@ -267,7 +305,7 @@ The damping is a resolution limit, not a tuning problem. The seed's
 shortest modes are close to the 3-cell interface width. On a finer grid,
 M_phys·k² grows as 1/dx while √(Agk) grows only as dx^-1/2, so refinement
 does not cure it. Compare LBM 3D with OpenFOAM at matched mixing width, not
-matched t (table above).
+matched t (tables above).
 
 **Other LBM work on RT.** Tavares, Biferale, Sbragaglia & Mailybaev (Phil.
 Trans. R. Soc. A 379:20200396, 2021; Phys. Rev. Fluids 6, 054606, 2021)
